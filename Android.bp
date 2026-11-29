@@ -15848,6 +15848,8 @@ cc_prebuilt_binary {
                 "libcutils",
                 "liblog",
                 "libmdmdetect",
+                "libcrypto",
+                "libssl",
                 "libc++",
                 "libc",
                 "libm",
