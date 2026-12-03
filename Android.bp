@@ -5881,7 +5881,7 @@ cc_prebuilt_library_shared {
                 "libhidltransport",
                 "libutils",
                 "liblog",
-                "vendor.qti.hardware.qteeconnector@1.0",
+                "vendor.qti.hardware.qteeconnector@1.0_vendor",
                 "libQSEEComAPI",
                 "libGPreqcancel_svc",
                 "libxml2",
@@ -6392,7 +6392,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libGPTEE_vendor",
                 "libQTEEConnector_vendor",
-                "vendor.qti.hardware.qteeconnector@1.0",
+                "vendor.qti.hardware.qteeconnector@1.0_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -6559,7 +6559,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "vendor.qti.hardware.qteeconnector@1.0",
+                "vendor.qti.hardware.qteeconnector@1.0_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -11347,7 +11347,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.qteeconnector@1.0",
+    name: "vendor.qti.hardware.qteeconnector@1.0_vendor",
+    stem: "vendor.qti.hardware.qteeconnector@1.0",
     owner: "oppo",
     strip: {
         none: true,
@@ -13257,6 +13258,35 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libQTEEConnector_system",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libQTEEConnector_system.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libcutils",
+                "libutils",
+                "vendor.qti.hardware.qteeconnector@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libantradio",
     owner: "oppo",
     strip: {
@@ -13313,6 +13343,35 @@ cc_prebuilt_library_shared {
                 "libc",
                 "libcutils",
                 "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdisplayconfig.qti_system_ext",
+    stem: "libdisplayconfig.qti",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdisplayconfig.qti.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libhidlbase",
+                "libutils",
+                "vendor.display.config@2.0",
+                "libc++",
+                "libc",
                 "libm",
                 "libdl",
             ],
@@ -13493,6 +13552,102 @@ cc_prebuilt_library_shared {
                 "libbinder",
                 "liblog",
                 "libandroid",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libseccam-ipc",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libseccam-ipc.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libandroid",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libseccam",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libseccam.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libandroid",
+                "libnativewindow",
+                "libmediandk",
+                "libcutils",
+                "libseccam-ipc",
+                "vendor.display.config@1.14",
+                "vendor.qti.hardware.seccam@1.0",
+                "libdisplayconfig.qti_system_ext",
+                "libhwbinder",
+                "libhidlbase",
+                "libhidltransport",
+                "libbase",
+                "libutils",
+                "libQTEEConnector_system",
+                "vendor.qti.hardware.qteeconnector@1.0",
+                "android.hidl.allocator@1.0",
+                "android.hidl.memory@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libseccamservice",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libseccamservice.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libandroid",
+                "libnativewindow",
+                "libseccam",
                 "libc++",
                 "libc",
                 "libm",
@@ -13766,6 +13921,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qteeconnector@1.0",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.qti.hardware.qteeconnector@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.qti.hardware.radio.ims@1.0",
     owner: "oppo",
     strip: {
@@ -13916,6 +14099,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.seccam@1.0",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.qti.hardware.seccam@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.qti.ims.callinfo@1.0",
     owner: "oppo",
     strip: {
@@ -14027,6 +14238,30 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcalib_param_parser",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libcalib_param_parser.so",
+            ],
+            shared_libs: [
+                "libc",
+                "libm",
+                "libc",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libormshalclient",
     owner: "oppo",
     strip: {
@@ -14050,6 +14285,56 @@ cc_prebuilt_library_shared {
                 "libc",
                 "libm",
                 "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librobust_match",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/librobust_match.so",
+            ],
+            shared_libs: [
+                "libm",
+                "liblog",
+                "libdl",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librobust_solve",
+    owner: "oppo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/librobust_solve.so",
+            ],
+            shared_libs: [
+                "libm",
+                "liblog",
+                "librobust_match",
+                "libcalib_param_parser",
+                "libdl",
+                "libc",
             ],
         },
     },
@@ -14180,6 +14465,18 @@ android_app_import {
     name: "qcrilmsgtunnel",
     owner: "oppo",
     apk: "proprietary/system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "seccamservice",
+    owner: "oppo",
+    apk: "proprietary/system_ext/priv-app/seccamservice/seccamservice.apk",
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -15026,7 +15323,7 @@ cc_prebuilt_binary {
                 "libhidltransport",
                 "libutils",
                 "liblog",
-                "vendor.qti.hardware.qteeconnector@1.0",
+                "vendor.qti.hardware.qteeconnector@1.0_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -16271,6 +16568,45 @@ cc_prebuilt_binary {
     },
     prefer: true,
     system_ext_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.oplus.hardware.biometrics.face@1.0-service",
+    owner: "oppo",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service",
+            ],
+            shared_libs: [
+                "libbinder",
+                "liblog",
+                "libhidlbase",
+                "libhidltransport",
+                "libcutils",
+                "libhardware",
+                "libutils",
+                "vendor.oplus.hardware.biometrics.face@1.0",
+                "libQSEEComAPI",
+                "vendor.oplus.hardware.orms@1.0",
+                "libormshalclient",
+                "libcalib_param_parser",
+                "librobust_match",
+                "librobust_solve",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    device_specific: true,
 }
 
 install_symlink {

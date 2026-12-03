@@ -21,6 +21,15 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/findx/proprietary/odm/firmware/tp/17107/FW_S6SY761_SAMSUNG.bin:$(TARGET_COPY_OUT_ODM)/firmware/tp/17107/FW_S6SY761_SAMSUNG.bin \
     vendor/oppo/findx/proprietary/odm/firmware/tp/17107/FW_S6SY761_SAMSUNG_FAE.bin:$(TARGET_COPY_OUT_ODM)/firmware/tp/17107/FW_S6SY761_SAMSUNG_FAE.bin \
     vendor/oppo/findx/proprietary/odm/firmware/tp/17107/LIMIT_S6SY761_SAMSUNG.img:$(TARGET_COPY_OUT_ODM)/firmware/tp/17107/LIMIT_S6SY761_SAMSUNG.img \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b00:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b00 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b01:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b01 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b02:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b02 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b03:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b03 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b04:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b04 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b05:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b05 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b06:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b06 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.b07:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.b07 \
+    vendor/oppo/findx/proprietary/odm/vendor/firmware/seccamfacereg64.mdt:$(TARGET_COPY_OUT_ODM)/vendor/firmware/seccamfacereg64.mdt \
     vendor/oppo/findx/proprietary/system_ext/etc/dpm/dpm.conf:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/dpm/dpm.conf \
     vendor/oppo/findx/proprietary/system_ext/etc/init/dpmd.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/dpmd.rc \
     vendor/oppo/findx/proprietary/system_ext/etc/permissions/audiosphere.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/audiosphere.xml \
@@ -553,7 +562,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.data.qmi@1.0_vendor \
     vendor.qti.hardware.fm@1.0 \
     vendor.qti.hardware.qccsyshal@1.0 \
-    vendor.qti.hardware.qteeconnector@1.0 \
+    vendor.qti.hardware.qteeconnector@1.0_vendor \
     vendor.qti.hardware.radio.am@1.0 \
     vendor.qti.hardware.radio.atcmdfwd@1.0 \
     vendor.qti.hardware.radio.ims@1.0_vendor \
@@ -634,14 +643,19 @@ PRODUCT_PACKAGES += \
     lib-imsvt \
     lib-imsvtextutils \
     lib-imsvtutils \
+    libQTEEConnector_system \
     libantradio \
     libdiag_system \
+    libdisplayconfig.qti_system_ext \
     libdpmctmgr \
     libdpmfdmgr \
     libdpmframework \
     libdpmtcm \
     libimscamera_jni \
     libimsmedia_jni \
+    libseccam-ipc \
+    libseccam \
+    libseccamservice \
     vendor.qti.diaghal@1.0 \
     vendor.qti.hardware.data.cne.internal.api@1.0 \
     vendor.qti.hardware.data.cne.internal.constants@1.0 \
@@ -651,16 +665,21 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.data.dynamicdds@1.0 \
     vendor.qti.hardware.data.iwlan@1.0 \
     vendor.qti.hardware.data.qmi@1.0 \
+    vendor.qti.hardware.qteeconnector@1.0 \
     vendor.qti.hardware.radio.ims@1.0 \
     vendor.qti.hardware.radio.ims@1.1 \
     vendor.qti.hardware.radio.ims@1.2 \
     vendor.qti.hardware.radio.ims@1.3 \
     vendor.qti.hardware.radio.ims@1.4 \
+    vendor.qti.hardware.seccam@1.0 \
     vendor.qti.ims.callinfo@1.0 \
     vendor.qti.ims.rcsconfig@1.0 \
     vendor.qti.imsrtpservice@3.0 \
     libbsproxy \
+    libcalib_param_parser \
     libormshalclient \
+    librobust_match \
+    librobust_solve \
     vendor.oplus.hardware.orms@1.0 \
     CneApp \
     IWlanService \
@@ -671,6 +690,7 @@ PRODUCT_PACKAGES += \
     dpmserviceapp \
     ims \
     qcrilmsgtunnel \
+    seccamservice \
     tcmclient \
     audiosphere \
     com.qti.dpmframework \
@@ -750,7 +770,8 @@ PRODUCT_PACKAGES += \
     xtra-daemon \
     xtwifi-client \
     xtwifi-inet-agent \
-    dpmd
+    dpmd \
+    vendor.oplus.hardware.biometrics.face@1.0-service
 
 PRODUCT_PACKAGES += \
     vendor_lib_libEGL_adreno_so \
