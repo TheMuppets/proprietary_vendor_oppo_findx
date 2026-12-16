@@ -6860,7 +6860,6 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libocam_common",
-                "libstface_fd_api",
                 "libmpbase",
                 "libPolarrRender",
                 "libEGL",
